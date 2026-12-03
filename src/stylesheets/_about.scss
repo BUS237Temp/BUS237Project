@@ -1,0 +1,158 @@
+@use "variables" as *;
+
+.about-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 4% 3%;
+  background: $white;
+  color: $navy;
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  // Main content layout
+
+  .about-container {
+    flex: 1;
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1.8fr)
+      minmax(0, 0.65fr);
+
+    align-items: center;
+    gap: 3vw;
+    padding: 4vw 0;
+  }
+
+  // Heading
+
+  .about-text {
+
+    h2 {
+      font-size: clamp(25px, 3vw, 55px);
+      font-weight: 400;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(35px, 4.8vw, 90px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin: 10px 0 35px;
+    }
+  }
+
+  // Description
+
+  .about-description {
+    border-left: 3px solid $navy;
+    padding-left: 20px;
+
+    p {
+      font-size: clamp(14px, 1.3vw, 22px);
+      line-height: 1.7;
+      margin-bottom: 25px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Four category cards
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .media-card {
+    background: $light-blue;
+    border-radius: 25px;
+    padding: 25px 15px;
+    min-height: 200px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    transition: transform 0.3s ease;
+
+    h3 {
+      font-size: clamp(16px, 1.5vw, 26px);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: clamp(13px, 1.2vw, 20px);
+      line-height: 1.5;
+    }
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  // Original images
+
+  .about-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+
+    figure {
+      width: 100%;
+      margin: 0;
+      text-align: center;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      margin: auto;
+    }
+
+    .photoshop-image {
+      max-width: 180px;
+    }
+
+    .cgi-image {
+      max-width: 220px;
+    }
+
+    figcaption {
+      font-size: 9px;
+      color: #555555;
+      line-height: 1.4;
+      margin-top: 10px;
+    }
+  }
+
+  // Bottom information banner
+
+  .about-footer {
+    background: $light-blue;
+    border-radius: 15px;
+    padding: 25px 35px;
+    margin-top: 20px;
+    text-align: center;
+
+    p {
+      font-size: clamp(14px, 1.3vw, 22px);
+      line-height: 1.6;
+    }
+  }
+}

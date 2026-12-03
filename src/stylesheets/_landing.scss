@@ -1,0 +1,248 @@
+@use "./variables" as *;
+
+.landing {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: $background;
+  color: $navy;
+
+  // This is the Right panel
+  .side-panel {
+    position: absolute;
+    top: 0;
+    right: -3%;
+    width: 23%;
+    height: 100%;
+    background: $panel;
+    border-radius: 40px 0 0 40px;
+  }
+
+  // This is the top navigation bar
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 5%;
+    z-index: 1000;
+    width: 100%;
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 55%;
+      padding: 8px;
+      border: 2px solid $navy;
+      border-radius: 25px;
+
+      a {
+        color: $navy;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: clamp(10px, 1.1vw, 18px);
+        font-weight: 500;
+        padding: 14px 22px;
+        border-radius: 30px;
+        transition: 0.3s ease;
+
+        &.active {
+          background: $navy;
+          color: white;
+          font-weight: 700;
+          text-transform: none;
+        }
+
+        &:hover {
+          background: $navy;
+          color: white;
+        }
+      }
+    }
+
+    // This is the 3 line "Hamburger" menu button
+    .menu-button {
+      position: absolute;
+      right: 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 38px;
+      background: none;
+      border: none;
+      cursor: pointer;
+
+      span {
+        width: 100%;
+        height: 4px;
+        background: $navy;
+      }
+    }
+  }
+
+  // Course Title
+  .course-title {
+    position: absolute;
+    top: 5%;
+    left: 1%;
+    max-width: 260px;
+    font-size: clamp(12px, 1.3vw, 20px);
+    font-weight: 700;
+    line-height: 1.5;
+    z-index: 3;
+    text-align: left;
+  }
+
+  // Main heading
+  .hero-content {
+    position: absolute;
+    top: 35%;
+    left: 3%;
+    z-index: 3;
+
+    h1 {
+      font-size: clamp(55px, 7.5vw, 150px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -3px;
+      color: $navy;
+      text-align: left;
+    }
+  }
+
+  // Robot hand
+  .robot-hand {
+    position: absolute;
+    bottom: 3%;
+    left: 38%;
+    height: 82%;
+    width: auto;
+    object-fit: contain;
+    z-index: 2;
+    transform: translateY(30px);
+  }
+
+  // Asterisks
+  .asterisk {
+    position: absolute;
+    width: 15vw;
+    aspect-ratio: 1;
+    background: $light-blue;
+
+    clip-path: polygon(
+      43% 0%, 57% 0%,
+      57% 32%, 79% 10%,
+      90% 21%, 68% 43%,
+      100% 43%, 100% 57%,
+      68% 57%, 90% 79%,
+      79% 90%, 57% 68%,
+      57% 100%, 43% 100%,
+      43% 68%, 21% 90%,
+      10% 79%, 32% 57%,
+      0% 57%, 0% 43%,
+      32% 43%, 10% 21%,
+      21% 10%, 43% 32%
+    );
+
+    &-top {
+      top: 19%;
+      left: 57%;
+    }
+
+    &-bottom {
+      bottom: 4%;
+      left: 27%;
+    }
+  }
+}
+
+// Tablet and mobile responsiveness
+@media (max-width: 768px) {
+  .landing {
+    min-height: 100svh;
+
+    .navbar {
+      justify-content: flex-end;
+      padding: 30px;
+
+      .nav-links {
+        display: none;
+
+        &.open {
+          position: absolute;
+          top: 65px;
+          right: 5%;
+          width: 220px;
+          display: flex;
+          flex-direction: column;
+          background: $background;
+          gap: 8px;
+
+          a {
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    .side-panel {
+      width: 25%;
+    }
+
+    .course-title {
+      top: 10%;
+      left: 6%;
+      max-width: 210px;
+      font-size: 12px;
+    }
+
+    .hero-content {
+      top: 23%;
+      left: 6%;
+
+      h1 {
+        font-size: clamp(48px, 11vw, 80px);
+        letter-spacing: -2px;
+      }
+    }
+
+    .robot-hand {
+      height: 55%;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .asterisk {
+      width: 28vw;
+
+      &-top {
+        top: 43%;
+        left: 65%;
+      }
+
+      &-bottom {
+        bottom: 8%;
+        left: 6%;
+      }
+    }
+
+    .next-button {
+      top: auto;
+      bottom: 12%;
+      left: auto;
+      right: 5%;
+      width: 65px;
+
+      span {
+        border-width: 4px;
+      }
+    }
+  }
+}

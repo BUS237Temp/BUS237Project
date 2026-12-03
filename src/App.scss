@@ -1,0 +1,37 @@
+@use "./stylesheets/variables" as *;
+@use "./stylesheets/landing" as *;
+@use "./stylesheets/about";
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+// Variables
+$navy: #101b40;
+$background: #f1f1f1;
+$light-blue: #cbdff0;
+$panel: #dce2eb;
+$font: "Montserrat", sans-serif;
+
+// Global styles
+#root {
+  width: 100%;
+  margin: 0 auto;
+  height: 100svh;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font;
+  background: $background;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
