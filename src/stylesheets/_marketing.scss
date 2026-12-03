@@ -1,0 +1,207 @@
+@use "./variables" as *;
+
+// =================================
+// SLIDE 5 - MARKETING & ADVERTISING
+// =================================
+
+.marketing-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 130px 4% 50px;
+
+  background-color: $white;
+  color: $navy;
+
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  // Decorative asterisks
+
+  .marketing-star {
+    position: absolute;
+    color: $light-blue;
+    font-size: 13vw;
+    line-height: 1;
+
+    pointer-events: none;
+    user-select: none;
+
+    z-index: 1;
+  }
+
+  .star-left {
+    left: -4%;
+    top: 40%;
+  }
+
+  .star-right {
+    right: 7%;
+    bottom: 10%;
+  }
+
+  // Main container
+
+  .marketing-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  // ==========================
+  // TOP PANORAMIC IMAGE
+  // ==========================
+
+  .marketing-image {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid $navy;
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4.07 / 1;
+      object-fit: cover;
+      object-position: center 31.5%;
+    }
+  }
+
+  // ==========================
+  // BOTTOM CONTENT
+  // ==========================
+
+  .marketing-content {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 0.95fr)
+      minmax(0, 1.4fr);
+
+    align-items: start;
+    gap: 4vw;
+
+    padding: 0 1%;
+  }
+
+  // Left heading
+
+  .marketing-heading {
+    h2 {
+      font-size: clamp(28px, 3.8vw, 70px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0;
+      color: $navy;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 95px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: $navy;
+      letter-spacing: -2px;
+      margin: 20px 0 0;
+    }
+  }
+
+  // Right description
+  .marketing-description {
+    max-width: 750px;
+    ul {
+      padding-left: 22px;
+      margin: 0;
+      li {
+        font-size: clamp(13px, 1.1vw, 20px);
+        font-weight: 400;
+        text-align: left;
+        line-height: 1;
+        margin-bottom: 8px;
+        padding-left: 4px;
+        &:last-child {
+          margin-bottom: 0;
+        }
+        &::marker {
+          color: $navy;
+        }
+      }
+    }
+  }
+}
+
+
+//Mobile responsiveness
+@media (max-width: 1100px) {
+  .marketing-section {
+
+    .marketing-content {
+      gap: 30px;
+    }
+
+    .marketing-container {
+      gap: 25px;
+    }
+
+    .marketing-heading {
+
+      h1 {
+        font-size: 4.8vw;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .marketing-section {
+
+    padding: 110px 6% 50px;
+
+    .marketing-container {
+      gap: 30px;
+    }
+
+    .marketing-image {
+
+      img {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    .marketing-content {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .marketing-heading {
+
+      h2 {
+        font-size: 30px;
+      }
+
+      h1 {
+        font-size: clamp(36px, 9vw, 55px);
+        margin-top: 10px;
+      }
+    }
+
+    .marketing-description {
+
+      ul li {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+    }
+
+    .marketing-star {
+      font-size: 140px;
+    }
+  }
+}

@@ -1,0 +1,230 @@
+@use "variables" as *;
+
+.business-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 130px 6% 60px;
+
+  background-color: $white;
+  color: $navy;
+
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  // Decorative background panel
+
+  .business-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 22%;
+    height: 100%;
+    background-color: $panel;
+    z-index: 0;
+  }
+
+  // Decorative asterisk
+
+  .business-star {
+    position: absolute;
+    top: 15%;
+    right: 5%;
+    font-size: 13vw;
+    line-height: 1;
+    color: $light-blue;
+    z-index: 1;
+
+    pointer-events: none;
+    user-select: none;
+  }
+
+  // Main layout
+
+  .business-container {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    width: 100%;
+    gap: 6vw;
+  }
+
+  // ===============================
+  // LEFT SIDE - TEXT
+  // ===============================
+
+  .business-content {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .business-heading {
+
+    h2 {
+      font-size: clamp(30px, 3.8vw, 70px);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+      color: $navy;
+    }
+
+    h1 {
+      font-size: clamp(45px, 5.5vw, 100px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin: 10px 0 0;
+      color: $navy;
+    }
+  }
+
+  // Description
+
+  .business-description {
+
+    h3 {
+      font-size: clamp(16px, 1.6vw, 26px);
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 25px;
+      color: $light-blue;
+    }
+
+    ul {
+      padding-left: 25px;
+      margin: 0;
+
+      li {
+        font-size: clamp(14px, 1.3vw, 22px);
+        line-height: 1.7;
+        padding-left: 5px;
+        margin-bottom: 15px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        &::marker {
+          color: $navy;
+        }
+      }
+    }
+  }
+
+  // ===============================
+  // RIGHT SIDE - VIDEO
+  // ===============================
+
+  .business-media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 460px;
+
+    margin: 0 auto;
+  }
+
+  .business-video {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    background-color: transparent;
+
+    // Shape and white border
+
+    border: 6px solid $white;
+    border-radius: 40px 0 40px 0;
+    box-sizing: border-box;
+
+    box-shadow:
+      0 5px 25px rgba(0, 0, 0, 0.2);
+  }
+}
+
+// =================================
+// TABLET RESPONSIVENESS
+// =================================
+
+@media (max-width: 1100px) {
+  .business-section {
+
+    .business-container {
+      gap: 35px;
+    }
+
+    .business-content {
+      gap: 25px;
+    }
+
+    .business-media {
+      max-width: 380px;
+    }
+  }
+}
+
+// =================================
+// MOBILE RESPONSIVENESS
+// =================================
+
+@media (max-width: 768px) {
+  .business-section {
+
+    padding: 110px 6% 50px;
+
+    .business-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .business-heading {
+
+      h2 {
+        font-size: 32px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+    }
+
+    .business-description {
+
+      h3 {
+        font-size: 18px;
+      }
+
+      ul li {
+        font-size: 16px;
+      }
+    }
+
+    .business-media {
+      max-width: 350px;
+    }
+
+    .business-star {
+      font-size: 130px;
+    }
+  }
+}

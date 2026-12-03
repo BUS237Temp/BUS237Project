@@ -1,0 +1,268 @@
+@use "variables" as *;
+
+// Third Section
+
+.importance-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 130px 4% 60px;
+
+  background-color: $white;
+  color: $navy;
+  font-family: "Montserrat", sans-serif;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  // Left decorative background
+
+  .importance-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 21.5%;
+    height: 100%;
+    background-color: $panel;
+    z-index: 0;
+  }
+
+  // Decorative asterisk
+
+  .importance-star {
+    position: absolute;
+    top: 12%;
+    left: 37%;
+    font-size: 13vw;
+    line-height: 1;
+    color: $light-blue;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  // Main two-column layout
+
+  .importance-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.55fr);
+
+    align-items: center;
+    gap: 7vw;
+  }
+
+  // ==========================
+  // LEFT SIDE - IMAGES
+  // ==========================
+
+  .importance-images {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+    margin: 0 auto;
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 40px 0 40px 0;
+      border: 6px solid $white;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+    }
+
+    figure {
+      margin: 0;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    figcaption {
+      font-size: 10px;
+      line-height: 1.5;
+      color: #555555;
+      margin-top: 8px;
+    }
+  }
+
+  // ==========================
+  // RIGHT SIDE - CONTENT
+  // ==========================
+
+  .importance-content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  // Main heading
+
+  .importance-heading {
+
+    h2 {
+      font-size: clamp(30px, 4vw, 75px);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+      color: $navy;
+    }
+
+    h1 {
+      font-size: clamp(40px, 4.8vw, 95px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -2px;
+      color: $navy;
+      text-align: right;
+      margin: 10px 0 0;
+    }
+  }
+
+  // ==========================
+  // INFORMATION GRID
+  // ==========================
+
+  .importance-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+  }
+
+  // Individual information cards
+
+  .importance-card {
+    border: 1.5px solid $navy;
+    border-radius: 25px;
+
+    padding: 30px;
+    min-height: 220px;
+    background-color: $white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition:
+      transform 0.3s ease,
+      background-color 0.3s ease;
+
+    h3 {
+      font-size: clamp(17px, 1.5vw, 26px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: clamp(14px, 1.2vw, 20px);
+      line-height: 1.6;
+      color: #101b40;
+    }
+
+    &:hover {
+      transform: translateY(-5px);
+      background-color: $light-blue;
+    }
+  }
+}
+
+// ==========================
+// TABLET RESPONSIVENESS
+// ==========================
+
+@media (max-width: 1100px) {
+  .importance-section {
+
+    .importance-container {
+      gap: 35px;
+    }
+
+    .importance-card {
+      padding: 20px;
+      min-height: 200px;
+    }
+
+    .importance-grid {
+      gap: 15px;
+    }
+  }
+}
+
+// ==========================
+// MOBILE RESPONSIVENESS
+// ==========================
+
+@media (max-width: 768px) {
+  .importance-section {
+    padding: 50px 6%;
+
+    .importance-panel {
+      width: 25%;
+    }
+
+    .importance-container {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .importance-content {
+      order: 1;
+    }
+
+    .importance-images {
+      order: 2;
+    }
+
+    .importance-heading {
+
+      h2 {
+        font-size: 30px;
+      }
+
+      h1 {
+        font-size: 48px;
+        text-align: left;
+      }
+    }
+
+    .importance-star {
+      left: auto;
+      right: 5%;
+      top: 2%;
+      font-size: 150px;
+    }
+
+    .importance-card {
+      min-height: 190px;
+      padding: 20px;
+    }
+  }
+}
+
+@media (max-width: 450px) {
+  .importance-section {
+
+    .importance-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .importance-card {
+      min-height: auto;
+    }
+  }
+}
