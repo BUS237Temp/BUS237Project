@@ -1,0 +1,415 @@
+@use "./variables" as *;
+
+// =========================================
+// REFERENCES SECTION
+// =========================================
+
+.references-section {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+
+  padding: 60px 6% 100px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    180deg,
+    $white 0%,
+    $background 100%
+  );
+
+  color: $navy;
+  font-family: $font;
+
+  // =======================================
+  // CONTENT CONTAINER
+  // =======================================
+
+  .references-container {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+  }
+
+  // =======================================
+  // SECTION HEADING
+  // =======================================
+
+  .references-heading {
+    text-align: center;
+
+    margin-bottom: 35px;
+
+    .references-label {
+      display: block;
+
+      font-size: 12px;
+      font-weight: 600;
+
+      letter-spacing: 3px;
+
+      color: $navy;
+      opacity: 0.65;
+
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: clamp(35px, 4vw, 65px);
+      font-weight: 800;
+
+      letter-spacing: -2px;
+        color: $navy;
+      margin: 0 0 15px;
+    }
+
+    p {
+      max-width: 650px;
+        color: $navy;
+      margin: 0 auto;
+
+      font-size: clamp(14px, 1.1vw, 18px);
+      line-height: 1.7;
+
+      opacity: 0.75;
+    }
+  }
+
+  // =======================================
+  // EXPANDABLE REFERENCES CARD
+  // =======================================
+
+  .references-dropdown {
+    width: 100%;
+
+    background: $white;
+
+    border: 1.5px solid $border-blue;
+    border-radius: 25px;
+
+    box-shadow: 0 8px 30px rgba($navy, 0.06);
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    transition:
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+
+    &:hover {
+      border-color: $navy;
+      box-shadow: 0 12px 35px rgba($navy, 0.1);
+    }
+
+    // =====================================
+    // CLICKABLE HEADER
+    // =====================================
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      padding: 25px 30px;
+
+      list-style: none;
+
+      cursor: pointer;
+
+      background: $white;
+
+      transition: background 0.3s ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        background: rgba($light-blue, 0.25);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $navy;
+        outline-offset: -4px;
+      }
+    }
+
+    .references-summary-text {
+      display: flex;
+      flex-direction: column;
+
+      gap: 7px;
+    }
+
+    .references-summary-title {
+      font-size: clamp(16px, 1.4vw, 22px);
+      font-weight: 700;
+    }
+
+    .references-summary-description {
+      font-size: 13px;
+      opacity: 0.65;
+    }
+
+    // =====================================
+    // PLUS / MINUS ICON
+    // =====================================
+
+    .references-toggle {
+      position: relative;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 42px;
+      height: 42px;
+
+      flex-shrink: 0;
+
+      background: $panel;
+      border-radius: 50%;
+
+      transition: background 0.3s ease;
+
+      &::before,
+      &::after {
+        content: "";
+
+        position: absolute;
+
+        width: 16px;
+        height: 2px;
+
+        background: $navy;
+
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease,
+          background 0.3s ease;
+      }
+
+      &::after {
+        transform: rotate(90deg);
+      }
+    }
+
+    // =====================================
+    // OPEN STATE
+    // =====================================
+
+    &[open] {
+      summary {
+        background: rgba($light-blue, 0.3);
+        border-bottom: 1px solid $panel;
+      }
+
+      .references-toggle {
+        background: $navy;
+
+        &::before,
+        &::after {
+          background: $white;
+        }
+
+        &::after {
+          transform: rotate(0);
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  // =======================================
+  // REFERENCES LIST
+  // =======================================
+
+  .references-list {
+    list-style: none;
+
+    counter-reset: reference-counter;
+
+    padding: 0 30px;
+
+    margin: 0;
+  }
+
+  .reference-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    padding: 24px 0;
+
+    counter-increment: reference-counter;
+
+    border-bottom: 1px solid $panel;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    // Reference Number
+
+    &::before {
+      content: counter(
+        reference-counter,
+        decimal-leading-zero
+      );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 38px;
+      height: 38px;
+
+      flex-shrink: 0;
+
+      background: $panel;
+
+      border-radius: 10px;
+
+      font-size: 13px;
+      font-weight: 700;
+    }
+  }
+
+  // =======================================
+  // INDIVIDUAL CITATION
+  // =======================================
+
+  .reference-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .reference-citation {
+    font-size: clamp(13px, 1vw, 16px);
+
+    line-height: 1.8;
+
+    margin: 0 0 10px;
+
+    text-align: left;
+
+    cite {
+      font-style: italic;
+    }
+  }
+
+  // =======================================
+  // CLICKABLE SOURCE URL
+  // =======================================
+
+  .reference-link {
+    display: block;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: $navy;
+
+    opacity: 0.7;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    overflow-wrap: anywhere;
+
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $border-blue;
+      outline-offset: 3px;
+    }
+  }
+}
+
+// =========================================
+// MOBILE RESPONSIVENESS
+// =========================================
+
+@media (max-width: 768px) {
+
+  .references-section {
+    padding: 40px 6% 70px;
+
+    .references-heading {
+      margin-bottom: 25px;
+
+      h2 {
+        font-size: 38px;
+      }
+
+      .references-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+    }
+
+    .references-dropdown {
+      border-radius: 20px;
+
+      summary {
+        padding: 20px 15px;
+      }
+
+      .references-summary-description {
+        font-size: 11px;
+      }
+
+      .references-toggle {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    .references-list {
+      padding: 0 15px;
+    }
+
+    .reference-item {
+      padding: 20px 0;
+      gap: 12px;
+
+      &::before {
+        width: 30px;
+        height: 30px;
+
+        font-size: 11px;
+      }
+    }
+
+    .reference-citation {
+      font-size: 13px;
+    }
+
+    .reference-link {
+      font-size: 11px;
+    }
+  }
+}
+
+// =========================================
+// REDUCED MOTION
+// =========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .references-section * {
+    transition: none !important;
+  }
+}

@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import References from "./References";
 
 const members = [
   {
@@ -87,7 +88,7 @@ function Team() {
 
       </div>
 
-      {/* Thank You Section */}
+      <References />
 
       <div className="team-closing">
 
