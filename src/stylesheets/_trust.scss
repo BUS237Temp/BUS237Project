@@ -1,0 +1,371 @@
+@use "variables" as *;
+
+.trust-section {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  max-height: none;
+
+  padding: 150px 5% 80px;
+
+  background-color: $white;
+  color: $navy;
+
+  font-family: "Montserrat", sans-serif;
+
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+
+  // Main Container
+
+  .trust-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 55px;
+    z-index: 1;
+  }
+
+  // =============================
+  // TOP SECTION
+  // =============================
+
+  .trust-top {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.2fr);
+
+    align-items: center;
+    gap: 5%;
+  }
+
+  // Left Image
+
+  .trust-image {
+    width: 100%;
+
+    img {
+      display: block;
+
+      width: 100%;
+      height: auto;
+
+      aspect-ratio: 1.83 / 1;
+      object-fit: cover;
+      object-position: center;
+
+      border: $image-border;
+      border-radius: $image-radius;
+      box-shadow: $image-shadow;
+
+      box-sizing: border-box;
+    }
+  }
+
+  // Right Content
+
+  .trust-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+
+    min-width: 0;
+
+    p {
+      font-size: var(
+        --body-text,
+        clamp(16px, 1.4vw, 23px)
+      );
+
+      font-weight: 400;
+      line-height: 1.65;
+
+      margin: 0;
+    }
+  }
+
+  // Heading
+
+  .trust-heading {
+
+    h2 {
+      font-size: clamp(32px, 4.5vw, 80px);
+      font-weight: 400;
+      color: $navy;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(55px, 6vw, 110px);
+      font-weight: 700;
+      color: $navy;
+      letter-spacing: -3px;
+      line-height: 1.1;
+
+      margin: 10px 0 0;
+    }
+  }
+
+  // =============================
+  // BOTTOM STATISTIC CARDS
+  // =============================
+
+  .trust-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 6%;
+
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .trust-card {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 190px;
+    padding: 12px;
+
+    background-color: $white;
+
+    border: $card-border;
+    border-radius: $card-radius;
+    box-shadow: $card-shadow;
+
+    box-sizing: border-box;
+
+    transition:
+      transform $transition,
+      box-shadow $transition,
+      border-color $transition;
+
+    &:hover {
+      transform: translateY($hover-lift);
+
+      box-shadow:
+        $card-hover-shadow;
+      border-color: $navy;
+    }
+  }
+
+  // Card Header
+
+  .trust-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    background-color: $card-blue;
+    border-radius: 12px;
+
+    h3 {
+      font-size: clamp(16px, 1.5vw, 24px);
+      font-weight: 700;
+
+      margin: 0;
+    }
+  }
+
+  // Circular Card Icon
+
+  .trust-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    background-color: $navy;
+    color: $white;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+  }
+
+  // Card Body
+
+  .trust-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    padding: 20px 10px;
+
+    text-align: center;
+
+    p {
+      font-size: clamp(14px, 1.3vw, 20px);
+      font-weight: 700;
+      line-height: 1.5;
+
+      margin: 0;
+    }
+  }
+
+  // =============================
+  // DECORATIVE ASTERISKS
+  // =============================
+
+  .trust-star {
+    position: absolute;
+
+    font-size: clamp(130px, 15vw, 250px);
+    line-height: 1;
+
+    color: $light-blue;
+
+    z-index: 0;
+
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .star-left {
+    left: -5%;
+    bottom: 5%;
+  }
+
+  .star-right {
+    right: -4%;
+    bottom: -5%;
+  }
+
+  // Source
+
+  .trust-source {
+    font-size: 12px;
+    color: #65748b;
+
+    text-align: center;
+
+    margin: -25px 0 0;
+  }
+}
+
+// =================================
+// TABLET RESPONSIVENESS
+// =================================
+
+@media (max-width: 1100px) {
+  .trust-section {
+
+    .trust-container {
+      gap: 40px;
+    }
+
+    .trust-cards {
+      width: 100%;
+      gap: 20px;
+    }
+
+    .trust-card {
+      min-height: 170px;
+    }
+
+    .trust-card-header {
+      padding: 10px;
+    }
+  }
+}
+
+// =================================
+// MOBILE RESPONSIVENESS
+// =================================
+
+@media (max-width: 768px) {
+  .trust-section {
+
+    min-height: auto;
+    padding: 130px 6% 60px;
+
+    .trust-top {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .trust-image {
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    .trust-heading {
+
+      h2 {
+        font-size: 32px;
+      }
+
+      h1 {
+        font-size: 60px;
+      }
+    }
+
+    .trust-content p {
+      font-size: 16px;
+    }
+
+    .trust-cards {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .trust-card {
+      min-height: 150px;
+    }
+
+    .trust-card-header h3 {
+      font-size: 20px;
+    }
+
+    .trust-card-body p {
+      font-size: 16px;
+    }
+
+    .trust-source {
+      margin-top: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-section .trust-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.trust-section {
+  .trust-cards > .scroll-reveal {
+    display: flex;
+
+    .trust-card {
+      width: 100%;
+    }
+  }
+}

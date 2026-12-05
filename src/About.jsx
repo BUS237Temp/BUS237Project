@@ -1,13 +1,13 @@
 import { useState } from "react";
 import photoshop from "./assets/photoshop.png";
 import cgi from "./assets/cgi.png";
-
+import Reveal from "./Reveal";
 
 function About() {
     const [menuOpen, setMenuOpen] = useState(false);
 
      return (
-    <section className="about-section" id="about">
+    <Reveal direction="left" className="about-section" id="about">
 
       {/* Main Content */}
 
@@ -47,28 +47,28 @@ function About() {
 
         <div className="media-grid">
 
-          <div className="media-card">
+          <Reveal delay={0} className="media-card">
             <h3>Photo and video editing</h3>
             <p>Photoshop, CapCut</p>
-          </div>
+          </Reveal>
 
-          <div className="media-card">
+          <Reveal delay={100} className="media-card">
             <h3>CGI and VFX</h3>
             <p>
               Computer-generated imagery (CGI)
               and visual effects (VFX)
             </p>
-          </div>
+          </Reveal>
 
-          <div className="media-card">
+          <Reveal delay={200} className="media-card">
             <h3>AI-generated Media</h3>
             <p>Images, videos, and voices</p>
-          </div>
+          </Reveal>
 
-          <div className="media-card">
+          <Reveal delay={300} className="media-card">
             <h3>Deepfakes</h3>
             <p>and virtual influencers</p>
-          </div>
+          </Reveal>
 
         </div>
 
@@ -116,7 +116,7 @@ function About() {
 
       </div>
 
-    </section>
+    </Reveal>
   );
 }
 

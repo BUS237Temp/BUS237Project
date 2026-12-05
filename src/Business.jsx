@@ -1,6 +1,7 @@
 
 import businessVideo from "./assets/business-video.mp4";
 import businessPoster from "./assets/business-poster.png";
+import Reveal from "./Reveal";
 
 function Business() {
   return (
@@ -15,7 +16,7 @@ function Business() {
 
         {/* Left Side - Text */}
 
-        <div className="business-content">
+        <Reveal direction="left" className="business-content">
           <div className="business-heading">
             <h2>Synthetic Media</h2>
             <h1>In Business</h1>
@@ -51,11 +52,11 @@ function Business() {
               </li>
             </ul>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right Side - Original Video */}
 
-        <div className="business-media">
+        <Reveal direction="right" delay={200} className="business-media">
 
           <video
             className="business-video"
@@ -67,7 +68,7 @@ function Business() {
             aria-label="Synthetic media business example"
           />
 
-        </div>
+        </Reveal>
 
       </div>
 

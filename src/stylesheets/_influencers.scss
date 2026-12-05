@@ -1,0 +1,198 @@
+@use "variables" as *;
+
+.influencers-section {
+  position: relative;
+  width: 100%;
+
+  height: auto;
+  min-height: 100vh;
+  max-height: none;
+
+  padding: 160px 5% 80px;
+
+  background: transparent;
+  color: $navy;
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  overflow: visible;
+
+  // Light grey decorative circle
+
+  .influencers-circle {
+    position: absolute;
+    top: 60px;
+    right: 5.6%;
+
+    width: 9.7vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #f1f1f1;
+
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  // Main layout
+
+  .influencers-container {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+
+    align-items: start;
+    gap: 7%;
+
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  // Left portrait image
+
+  .influencers-image {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+
+      border: $image-border;
+      border-radius: $image-radius;
+      box-shadow: $image-shadow;
+      box-sizing: border-box;
+    }
+  }
+
+  // Right side content
+
+  .influencers-content {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+  }
+
+  // Heading
+
+  .influencers-heading {
+    text-align: center;
+    padding-right: 3%;
+
+    h2 {
+      font-size: clamp(26px, 4.04vw, 80px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+      margin: 0;
+      text-align: center;
+      color: $navy;
+    }
+
+    h1 {
+      font-size: clamp(40px, 5.93vw, 115px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+      margin: 15px 0 0;
+      text-align: center;
+      color: $navy;
+    }
+  }
+
+  // Bullet point information
+
+  .influencers-description {
+    width: 88%;
+    margin-left: auto;
+    text-align: left;
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        position: relative;
+
+        font-size: clamp(14px, 1.8vw, 26px);
+        font-weight: 400;
+        line-height: 1.45;
+
+        padding-left: 18px;
+        margin-bottom: 8px;
+
+        &::before {
+          content: "-";
+          position: absolute;
+          left: 0;
+        }
+      }
+    }
+  }
+}
+
+// Tablet
+
+@media (max-width: 1100px) {
+  .influencers-section {
+    .influencers-content {
+      gap: 30px;
+    }
+
+    .influencers-description {
+      width: 95%;
+    }
+  }
+}
+
+// Mobile
+
+@media (max-width: 768px) {
+  .influencers-section {
+    padding: 50px 6%;
+
+    .influencers-container {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .influencers-image {
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .influencers-heading {
+      padding-right: 0;
+
+      h2 {
+        font-size: 30px;
+        text-align: left;
+      }
+
+      h1 {
+        font-size: 48px;
+        text-align: left;
+      }
+    }
+
+    .influencers-description {
+      width: 100%;
+
+      ul li {
+        font-size: 16px;
+      }
+    }
+
+    .influencers-circle {
+      width: 120px;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import pictureOne from "./assets/picture1.jpg";
 import pictureTwo from "./assets/picture2.jpg";
+import Reveal from "./Reveal";
 
 
 function Importance() {
@@ -16,7 +17,7 @@ function Importance() {
 
         {/* Left Side - Images */}
 
-        <div className="importance-images">
+        <Reveal direction="left" className="importance-images">
           <img
             src={pictureOne}
             alt="Synthetic media example"
@@ -31,11 +32,11 @@ function Importance() {
               licensed under CC BY-SA-NC
             </figcaption>
           </figure>
-        </div>
+        </Reveal>
 
         {/* Right Side - Content */}
 
-        <div className="importance-content">
+        <Reveal direction="right" delay={150} className="importance-content">
 
           <div className="importance-heading">
             <h2>Why does it</h2>
@@ -80,7 +81,7 @@ function Importance() {
               </p>
             </article>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

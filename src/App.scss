@@ -4,6 +4,14 @@
 @use "./stylesheets/importance";
 @use "./stylesheets/business";
 @use "./stylesheets/marketing";
+@use "./stylesheets/influencers";
+@use "./stylesheets/deepfakes";
+@use "./stylesheets/trust";
+@use "./stylesheets/verification";
+@use "./stylesheets/team";
+@use "./stylesheets/global";
+@use "./stylesheets/reveal.scss";
+@use "./stylesheets/sectionNav.scss";
 
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
 
@@ -18,7 +26,11 @@ $font: "Montserrat", sans-serif;
 #root {
   width: 100%;
   margin: 0 auto;
-  height: 100svh;
+  display: block;
+  height: auto;
+  overflow-x: visible;
+  min-height: 100vh;
+  max-width: none; 
 }
 
 * {
@@ -32,9 +44,14 @@ body {
   background: $background;
   margin: 0;
   padding: 0;
+  height: auto;
+  overflow-y: visible;
+  overflow-x: hidden;
 }
 
 html {
   scroll-behavior: smooth;
+  height: auto;
+  overflow-y: auto;
 }
 

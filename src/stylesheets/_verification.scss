@@ -1,0 +1,292 @@
+@use "variables" as *;
+
+.verification-section {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  max-height: none;
+
+  padding: 150px 5% 80px;
+
+  background-color: $white;
+  color: $navy;
+
+  font-family: "Montserrat", sans-serif;
+
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+
+  // Main Container
+
+  .verification-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+  }
+
+  // =============================
+  // MAIN HEADING
+  // =============================
+
+  .verification-heading {
+    text-align: center;
+
+    h2 {
+      font-size: clamp(30px, 4.2vw, 75px);
+      font-weight: 400;
+      color: $navy;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(50px, 6vw, 110px);
+      font-weight: 700;
+      color: $navy;
+      line-height: 1.1;
+      letter-spacing: -3px;
+
+      margin: 8px 0 20px;
+    }
+
+    p {
+      font-size: clamp(15px, 1.4vw, 22px);
+      font-weight: 400;
+
+      line-height: 1.6;
+      margin: 0 auto;
+
+      max-width: 1000px;
+    }
+  }
+
+  // =============================
+  // CONNECTED TIMELINE
+  // =============================
+
+  .verification-timeline {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+    margin-top: 45px;
+
+    // Horizontal Connecting Line
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      top: 42px;
+      left: 2%;
+      right: 2%;
+
+      height: 3px;
+
+      background-color: $light-blue;
+
+      z-index: 0;
+    }
+  }
+
+  // Individual Timeline Item
+
+  .verification-item {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    gap: 25px;
+
+    z-index: 1;
+  }
+
+  // =============================
+  // NUMBERED CIRCLES
+  // =============================
+
+  .verification-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 84px;
+    height: 84px;
+
+    background-color: $navy;
+    color: $white;
+
+    border: 3px solid $white;
+    border-radius: 50%;
+
+    font-size: 38px;
+    font-weight: 700;
+
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  // =============================
+  // INFORMATION CARDS
+  // =============================
+
+  .verification-card {
+    width: 100%;
+    min-height: 290px;
+
+    flex: 1;
+
+    padding: 25px 22px;
+
+    background-color: $card-blue;
+    border-radius: 18px;
+
+    box-sizing: border-box;
+
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    h3 {
+      font-size: clamp(15px, 1.4vw, 23px);
+      font-weight: 700;
+
+      line-height: 1.3;
+      text-align: center;
+
+      margin: 0 0 25px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 0;
+
+      li {
+        font-size: clamp(14px, 1.15vw, 18px);
+        font-weight: 400;
+
+        line-height: 1.6;
+        margin-bottom: 16px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        &::marker {
+          color: $navy;
+        }
+      }
+    }
+
+    // Subtle Hover Animation
+
+    &:hover {
+      transform: translateY(-5px);
+
+      box-shadow:
+        0 8px 25px rgba(16, 27, 64, 0.12);
+    }
+  }
+}
+
+// =================================
+// TABLET RESPONSIVENESS
+// =================================
+
+@media (max-width: 1100px) {
+  .verification-section {
+
+    .verification-timeline {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 35px 25px;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .verification-card {
+      min-height: 250px;
+
+      h3 {
+        font-size: 20px;
+      }
+
+      ul li {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+// =================================
+// MOBILE RESPONSIVENESS
+// =================================
+
+@media (max-width: 768px) {
+  .verification-section {
+
+    min-height: auto;
+    padding: 130px 6% 60px;
+
+    .verification-heading {
+
+      h2 {
+        font-size: 30px;
+      }
+
+      h1 {
+        font-size: 52px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+
+    .verification-timeline {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .verification-item {
+      gap: 15px;
+    }
+
+    .verification-circle {
+      width: 65px;
+      height: 65px;
+      font-size: 30px;
+    }
+
+    .verification-card {
+      min-height: auto;
+      padding: 25px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verification-section .verification-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

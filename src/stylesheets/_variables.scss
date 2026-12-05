@@ -4,6 +4,55 @@ $background: #f1f1f1;
 $light-blue: #cbdff0;
 $panel: #dce2eb;
 $white: #ffffff;
+$border-blue: #8fa4c1;
+$card-blue: #dce2eb;
+$muted-text: #65748b;
+
 //Fonts
 $font: "Montserrat", sans-serif;
+$heading-large: clamp(40px, 5vw, 85px);
+$heading-small: clamp(28px, 3.5vw, 55px);
+$body-text: clamp(16px, 1.2vw, 20px);
+$card-heading: clamp(18px, 1.5vw, 24px);
 
+//Layout and Spacing
+$content-width: 1440px;
+$page-padding: 6%;
+$section-top: 90px;
+$section-bottom: 70px;
+$navbar-height: 100px;
+$content-gap: 40px;
+$card-gap: 25px;
+
+//Borders
+$card-radius: 20px;
+$image-radius: 40px 0 40px 0;
+$image-border: 6px solid $white;
+
+//Shadows
+$card-shadow: 0 8px 30px rgba($navy, 0.08);
+$image-shadow: 0 5px 25px rgba($navy, 0.15);
+
+// Animations
+$transition: 0.35s ease;
+$reveal-duration: 0.8s;
+$hover-lift: -6px;
+
+//Device Responsiveness (mobile and tablet)
+$tablet: 1100px;
+$mobile: 768px;
+
+// Image Styling
+$image-radius: 40px 0 40px 0;
+$image-border: 6px solid $white;
+$image-shadow: 0 5px 25px rgba($navy, 0.15);
+
+// Card Styling
+$card-radius: 20px;
+$card-border: 1.5px solid $border-blue;
+$card-shadow: 0 5px 20px rgba($navy, 0.06);
+$card-hover-shadow: 0 12px 30px rgba($navy, 0.12);
+
+// Hover Animations
+$hover-lift: -6px;
+$transition: 0.3s ease;

@@ -4,31 +4,19 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-
   padding: 130px 6% 60px;
-
   background-color: $white;
   color: $navy;
-
   font-family: "Montserrat", sans-serif;
   box-sizing: border-box;
-
   display: flex;
   align-items: center;
-
   overflow: hidden;
-
-  // Decorative background panel
-
-  .business-panel {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 22%;
-    height: 100%;
-    background-color: $panel;
-    z-index: 0;
-  }
+  background: radial-gradient(
+    ellipse at right center,
+    rgba(203, 223, 240, 0.55),
+    #ffffff 65%
+  );
 
   // Decorative asterisk
 

@@ -1,0 +1,133 @@
+@use "./variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $navbar-height;
+  height: auto;
+  overflow-y: auto;
+}
+
+body {
+  margin: 0;
+  height: auto;
+  font-family: $font;
+  color: $navy;
+  background-color: $white;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  display: block;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+// Shared section styling
+
+.page-section {
+  position: relative;
+  width: 100%;
+
+  height: auto;
+  min-height: auto;
+  max-height: none;
+
+  padding: $section-top $page-padding $section-bottom;
+
+  margin: 0;
+  background-color: $white;
+  color: $navy;
+  font-family: $font;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+// Shared content container
+
+.page-container {
+  position: relative;
+  width: 100%;
+  max-width: $content-width;
+  margin: 0 auto;
+}
+
+// Shared headings
+
+.section-heading {
+  h2 {
+    font-size: $heading-small;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: $heading-large;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 10px 0 20px;
+  }
+}
+
+// Shared image styling
+
+.media-frame {
+  border: $image-border;
+  border-radius: $image-radius;
+  box-shadow: $image-shadow;
+  object-fit: cover;
+}
+
+// Shared card styling
+
+.shared-card {
+  border-radius: $card-radius;
+  box-shadow: $card-shadow;
+
+  transition:
+    transform $transition,
+    box-shadow $transition;
+
+  &:hover {
+    transform: translateY($hover-lift);
+  }
+}
+
+// Mobile responsiveness
+
+@media (max-width: $mobile) {
+  .page-section {
+    padding: 60px 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .shared-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

@@ -1,9 +1,5 @@
 @use "./variables" as *;
 
-// =================================
-// SLIDE 5 - MARKETING & ADVERTISING
-// =================================
-
 .marketing-section {
   position: relative;
   width: 100%;
@@ -65,7 +61,10 @@
   .marketing-image {
     width: 100%;
     overflow: hidden;
-    border: 1px solid $navy;
+    border: $image-border;
+    border-radius: $image-radius;
+    box-shadow: $image-shadow;
+
     img {
       display: block;
       width: 100%;

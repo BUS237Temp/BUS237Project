@@ -1,0 +1,407 @@
+@use "variables" as *;
+
+.team-section {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+  max-height: none;
+
+  background-color: $white;
+  color: $navy;
+
+  font-family: "Montserrat", sans-serif;
+
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+
+  // =============================
+  // BACKGROUND DECORATIONS
+  // =============================
+
+  .team-panel {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 22%;
+    height: 65%;
+
+    
+
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .team-star {
+    position: absolute;
+
+    top: 130px;
+    left: -65px;
+
+    font-size: 240px;
+    line-height: 1;
+    color: $light-blue;
+
+    opacity: 0.6;
+
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  // =============================
+  // MAIN CONTAINER
+  // =============================
+
+  .team-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 150px 5% 100px;
+
+    box-sizing: border-box;
+  }
+
+  // =============================
+  // MAIN HEADING
+  // =============================
+
+  .team-heading {
+    text-align: center;
+
+    .team-label {
+      display: inline-block;
+
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 5px;
+
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 70px);
+      font-weight: 400;
+      color: $navy;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(55px, 6vw, 110px);
+      font-weight: 700;
+      color: $navy;
+      line-height: 1.1;
+      letter-spacing: -3px;
+
+      margin: 8px 0 20px;
+    }
+
+    p {
+      font-size: clamp(14px, 1.3vw, 20px);
+      line-height: 1.6;
+
+      color: #65748b;
+      margin: 0;
+    }
+  }
+
+  // =============================
+  // TEAM MEMBER CARDS
+  // =============================
+
+  .team-cards {
+    display: grid;
+
+    grid-template-columns:
+      repeat(5, minmax(0, 1fr));
+
+    gap: 22px;
+    margin-top: 55px;
+  }
+
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 240px;
+
+    padding: 35px 15px;
+
+    background-color: $white;
+    border: 1.5px solid #b9c9dd;
+    border-radius: 20px;
+
+    box-sizing: border-box;
+    text-align: center;
+
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+
+    h3 {
+      font-size: clamp(15px, 1.3vw, 21px);
+      font-weight: 700;
+
+      line-height: 1.4;
+      margin: 0 0 10px;
+
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      font-size: 14px;
+      color: #65748b;
+
+      margin: 0;
+    }
+
+    &:hover {
+      transform: translateY(-10px);
+
+      border-color: $navy;
+
+      box-shadow:
+        0 12px 30px rgba(16, 27, 64, 0.12);
+
+      .team-avatar {
+        background-color: $navy;
+        color: $white;
+      }
+    }
+  }
+
+  // Profile Initials
+
+  .team-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 95px;
+    height: 95px;
+
+    background-color: $panel;
+    color: $navy;
+
+    border-radius: 50%;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    margin-bottom: 25px;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  // =============================
+  // THANK YOU SECTION
+  // =============================
+
+  .team-closing {
+    position: relative;
+
+    background-color: $navy;
+    color: $white;
+
+    padding: 90px 5% 0;
+
+    overflow: hidden;
+  }
+
+  .closing-content {
+    position: relative;
+
+    text-align: center;
+    padding-bottom: 70px;
+
+    z-index: 1;
+
+    h2 {
+      font-size: clamp(28px, 3.5vw, 60px);
+      font-weight: 400;
+
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(50px, 6vw, 110px);
+      font-weight: 700;
+
+      line-height: 1.1;
+      letter-spacing: -3px;
+
+      margin: 10px 0 25px;
+    }
+
+    p {
+      font-size: clamp(20px, 2vw, 32px);
+      color: $light-blue;
+
+      margin: 0 0 35px;
+    }
+  }
+
+  .closing-star {
+    position: absolute;
+
+    right: -80px;
+    bottom: 20px;
+
+    font-size: 350px;
+    line-height: 1;
+    color: $light-blue;
+
+    opacity: 0.12;
+
+    pointer-events: none;
+  }
+
+  // =============================
+  // BACK TO TOP BUTTON
+  // =============================
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 30px;
+
+    color: $white;
+    background: transparent;
+
+    border: 1px solid $light-blue;
+    border-radius: 40px;
+
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+
+    &:hover {
+      background-color: $white;
+      color: $navy;
+    }
+  }
+
+  // =============================
+  // FOOTER
+  // =============================
+
+  .team-footer {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 25px 0;
+
+    border-top:
+      1px solid rgba(255, 255, 255, 0.2);
+
+    font-size: 13px;
+    color: $light-blue;
+    z-index: 1;
+  }
+}
+
+// =================================
+// TABLET RESPONSIVENESS
+// =================================
+
+@media (max-width: 1100px) {
+  .team-section {
+
+    .team-cards {
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 20px;
+    }
+
+    .team-card {
+      min-height: 220px;
+    }
+  }
+}
+
+// =================================
+// MOBILE RESPONSIVENESS
+// =================================
+
+@media (max-width: 768px) {
+  .team-section {
+
+    .team-container {
+      padding: 130px 6% 60px;
+    }
+
+    .team-cards {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .team-card {
+      padding: 25px 12px;
+      min-height: 200px;
+
+      &:last-child {
+        grid-column: 1 / -1;
+        width: calc((100% - 15px) / 2);
+        justify-self: center;
+      }
+    }
+
+    .team-avatar {
+      width: 75px;
+      height: 75px;
+      font-size: 26px;
+    }
+
+    .team-closing {
+      padding-top: 60px;
+    }
+
+    .team-footer {
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-section {
+
+    .team-card,
+    .team-avatar,
+    .back-to-top {
+      transition: none;
+    }
+
+    .team-card:hover {
+      transform: none;
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import marketingImage from "./assets/marketing-14.jpg";
+import Reveal from "./Reveal";
 
 function Marketing() {
   return (
@@ -19,12 +20,12 @@ function Marketing() {
 
         {/* Main Image */}
 
-        <div className="marketing-image">
+        <Reveal direction="up" className="marketing-image">
           <img
             src={marketingImage}
             alt="AI in marketing and advertising"
           />
-        </div>
+        </Reveal>
 
         {/* Bottom Content */}
 
@@ -32,13 +33,13 @@ function Marketing() {
 
           {/* Left Side - Heading */}
 
-          <div className="marketing-heading">
+          <Reveal direction="left" delay={200} className="marketing-heading">
             <h2>Marketing &amp;</h2>
             <h1>Advertising</h1>
-          </div>
+          </Reveal>
 
           {/* Right Side - Information */}
-          <div className="marketing-description">
+          <Reveal direction="right" delay={250} className="marketing-description">
             <ul>
               <li>
                 Ads, images, voices, created
@@ -76,7 +77,7 @@ function Marketing() {
                 Christmas commercial pulled.
               </li>
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

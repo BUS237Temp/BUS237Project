@@ -7,28 +7,18 @@
   width: 100%;
   min-height: 100vh;
   padding: 130px 4% 60px;
-
   background-color: $white;
   color: $navy;
   font-family: "Montserrat", sans-serif;
-
   display: flex;
   align-items: center;
-
   overflow: hidden;
   box-sizing: border-box;
-
-  // Left decorative background
-
-  .importance-panel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 21.5%;
-    height: 100%;
-    background-color: $panel;
-    z-index: 0;
-  }
+  background: radial-gradient(
+    ellipse at left center,
+    rgba(203, 223, 240, 0.55),
+    #ffffff 65%
+  );
 
   // Decorative asterisk
 
